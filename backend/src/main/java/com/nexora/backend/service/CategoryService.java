@@ -1,0 +1,54 @@
+package com.nexora.backend.service;
+
+import com.nexora.backend.entity.Category;
+import com.nexora.backend.repository.CategoryRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class CategoryService {
+
+    private final CategoryRepository categoryRepository;
+
+    public CategoryService(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
+
+    public Category createCategory(Category category) {
+        if (categoryRepository.existsByName(category.getName())) {
+            throw new RuntimeException("Category already exists: " + category.getName());
+        }
+        return categoryRepository.save(category);
+    }
+
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
+    }
+
+    public Category getCategoryById(Long id) {
+        return categoryRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Category not found with ID: " + id));
+    }
+
+    public Category updateCategory(Long id, Category updatedCategory) {
+        Category existingCategory = getCategoryById(id);
+
+        if (!existingCategory.getName().equals(updatedCategory.getName())
+                && categoryRepository.existsByName(updatedCategory.getName())) {
+            throw new RuntimeException("Category already exists: " + updatedCategory.getName());
+        }
+
+        existingCategory.setName(updatedCategory.getName());
+        existingCategory.setDescription(updatedCategory.getDescription());
+        existingCategory.setActive(updatedCategory.getActive());
+
+        return categoryRepository.save(existingCategory);
+    }
+
+    public void deleteCategory(Long id) {
+        Category existingCategory = getCategoryById(id);
+        categoryRepository.delete(existingCategory);
+    }
+}
