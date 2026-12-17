@@ -1,13 +1,5 @@
 
-import axios from 'axios';
-
-// Backend API configuration
-const API = axios.create({
-  baseURL: 'http://localhost:8080/api',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+import API from './api';
 
 // GET: Fetch all customers
 export const getCustomers = async () => {
@@ -38,5 +30,3 @@ export const deleteCustomer = async (id) => {
   const response = await API.delete(`/customers/${id}`);
   return response.data;
 };
-
-export default API;

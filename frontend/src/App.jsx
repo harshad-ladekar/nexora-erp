@@ -4,6 +4,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import Dashboard from './pages/Dashboard';
 import Customers from './pages/Customers';
+import Login from './pages/Login';
+import ProtectedRoute from './utils/ProtectedRoute';
 
 
 
@@ -40,9 +42,12 @@ function Settings() {
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+     <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<Login />} />
 
-      <Route element={<MainLayout />}>
+      <Route element={<ProtectedRoute>
+      <MainLayout />
+    </ProtectedRoute>}>
       
       
         
@@ -55,6 +60,7 @@ function App() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/customers" element={<Customers />} />
+       
       </Route>
 
       <Route path="*" element={<h1>404 - Page Not Found</h1>} />
